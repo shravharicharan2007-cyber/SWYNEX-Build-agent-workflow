@@ -1,7 +1,7 @@
 SIMULATED SUPPORT TRIAGE AGENT WORKFLOW - EXECUTION TRACE
 Policy version : 1.0.0-baseline-reconstructed
 Input file     : synthetic-edge-cases.csv
-Input SHA-256  : 945edae6f99e32e1a1c157fb2051720a5f2589999d23613d9aceabe161b383cf
+Input SHA-256  : cbfc65fe3d00809dd3de85c692892007c2883e66e5de68339d0cb741c6d78e9b
 Records run    : 15
 Evaluated match: 15/15
 Mode           : LOCAL SIMULATION ONLY (mock tool outputs; no real accounts)

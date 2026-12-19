@@ -1,6 +1,6 @@
 {
   "policy_version": "1.0.0-baseline-reconstructed",
-  "run_timestamp_utc": "2026-12-19T04:16:54.015692+00:00",
+  "run_timestamp_utc": "2026-12-19T04:23:22.822440+00:00",
   "simulated_only": true,
   "input_file": "inputs/practice-data.csv",
   "input_sha256": "9a1b59d66dfdcdb399180d0203eb4991af84e5fec7a52db952855dc025d15224",
