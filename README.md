@@ -1,13 +1,16 @@
 # Support Triage Agent Workflow — Task 02
 
+Learning exercise for the Swynex Agentic AI Development Internship. All data is synthetic and fictional.
+
 ## Purpose
 
 This project is a simulated support triage agent. It routes synthetic support cases through a local, deterministic multi-stage workflow: ingest, completeness check, normalization, guardrail check, policy route, mock tool call, and audit record. All data is synthetic and fictional; no real accounts, credentials, or personal data are used. The project runs entirely on the local machine with mock tool outputs and no external side effects.
 
 ## Folder structure
 
-Swynex task 2 output/
+SWYNEX-Build-agent-workflow/
   .gitignore
+  LICENSE
   README.md
   decisions-and-assumptions.md
   baseline/
@@ -43,7 +46,7 @@ Swynex task 2 output/
 
 ## How to run
 
-Run these commands from inside `Swynex task 2 output`:
+Run these commands from the repository root:
 
 Run the full validation suite (13 tests):
 ```
@@ -138,3 +141,7 @@ See `decisions-and-assumptions.md` for the full list of assumptions, design deci
 ## Reproducibility note
 
 `run-summary.json` contains a `run_timestamp_utc` field and `validation-evidence.json` contains a `validation_timestamp_utc` field, both of which change on every run. The routing decisions and validation results do not change: the workflow is deterministic and produces identical output for identical input.
+
+## License
+
+The code and documentation are released under the MIT License. See the LICENSE file. The practice data in inputs/ was supplied by Swynex as part of the internship exercise and is included for reproducibility only. It is not covered by this license.
