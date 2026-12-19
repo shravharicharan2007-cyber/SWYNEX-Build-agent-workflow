@@ -135,7 +135,7 @@
         "detail": "Final decision='deny', rule='C00_MISSING_REQUIRED_FIELD', reason='MISSING_REQUIRED_FIELD', simulated=True."
       }
     ],
-    "synthetic_note": "All required fields empty (must not silently impute)"
+    "synthetic_note": "intent"
   },
   {
     "case_id": "SYN-0003",

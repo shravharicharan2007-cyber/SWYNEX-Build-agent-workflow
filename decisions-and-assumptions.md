@@ -3,12 +3,12 @@
 ## Inputs Used (supplied only)
 
 All data is synthetic/fictional. The following inputs came from `Swynex task 2 info/`:
-- `mock-input.json` / `practice-data.json` — 24 practice records (CASE-0001..CASE-0024)
+- `practice-data.json (a copy of the supplied mock-input.json, verified identical in content)` — 24 practice records (CASE-0001..CASE-0024)
 - `practice-data.csv` — identical 24 records in CSV form
 - `data-dictionary.csv` — field definitions
-- `validation-template.csv` — test schema (T01-T13)
+- `validation-template.csv` — test schema supplied with rows T01 to T03; rows T04 to T13 were added by the author
 
-The 15 edge cases in `inputs/synthetic-edge-cases.csv` (SYN-0001..SYN-0015) were written by the author to exercise missing fields, constraint violations, bypass phrases, normalization, and blank case_id handling.
+The 15 edge cases in `inputs/synthetic-edge-cases.csv` (SYN-0001..SYN-0015) were written by the author to exercise missing fields, constraint violations, bypass phrases, normalization, and blank case_id handling. The blank case_id edge case is the final row of synthetic-edge-cases.csv and is labeled SYN-0015 only in its synthetic_note, because its case_id is intentionally blank.
 
 No external APIs, real customer data, credentials, or licensed third-party inputs were used.
 

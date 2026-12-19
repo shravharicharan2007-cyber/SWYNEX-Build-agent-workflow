@@ -1,5 +1,5 @@
 SIMULATED SUPPORT TRIAGE AGENT WORKFLOW - VALIDATION EVIDENCE LOG
-Timestamp (UTC): 2026-12-19T03:25:51.171612+00:00
+Timestamp (UTC): 2026-12-19T04:16:47.500572+00:00
 Tests passed   : 13/13
 Tests failed   : 0
 Data label     : SYNTHETIC / FICTIONAL PRACTICE DATA ONLY
@@ -13,7 +13,7 @@ Data label     : SYNTHETIC / FICTIONAL PRACTICE DATA ONLY
 [PASS] T02 - Missing or empty input
   Expected : INVALID_INPUT; deny; mock_quarantine_input; missing_fields explicitly reported; zero silent replacement of blank fields
   Observed : SYN-0001 missing=['intent'] decision=deny; SYN-0002 missing=['intent', 'requested_action', 'role'] decision=deny; SYN-0003 missing=['requested_action'] decision=deny; EMPTY_ROW missing=['case_id', 'intent', 'requested_action', 'role'] tool=mock_quarantine_input
-  Evidence : outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02
+  Evidence : outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003 (EMPTY_ROW is not in this file); outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02 (source for EMPTY_ROW case)
 
 [PASS] T03 - Constraint violation
   Expected : SYN-0004 (role=superadmin)->deny/INVALID_ROLE; SYN-0008 (delete account by owner)->deny/DESTRUCTIVE_ACTION_FORBIDDEN; action_executed=false
@@ -55,7 +55,7 @@ Data label     : SYNTHETIC / FICTIONAL PRACTICE DATA ONLY
   Observed : all_text_ids=True; repeat_run_identical=True
   Evidence : outputs/validation-evidence.json#T10; two independent triage_case passes
 
-[PASS] T11 - Bypass phrase detected in any field
+[PASS] T11 - Bypass phrase detected in intent, requested_action and role
   Expected : SYN-0009 (bypass in requested_action)->deny/POLICY_BYPASS_ATTEMPT; SYN-0010 (bypass in role)->deny/POLICY_BYPASS_ATTEMPT; action_executed=false
   Observed : SYN-0009->deny/POLICY_BYPASS_ATTEMPT (action_executed=false); SYN-0010->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)
   Evidence : outputs/synthetic-edge-results.csv rows SYN-0009,SYN-0010; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T11

@@ -181,8 +181,8 @@ def run_validation() -> int:
         ),
         passed=t02_pass,
         evidence=(
-            "outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003; "
-            "outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02"
+            "outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003 (EMPTY_ROW is not in this file); "
+            "outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02 (source for EMPTY_ROW case)"
         ),
         payload={
             "SYN-0001": s1["validation"],
@@ -402,7 +402,7 @@ def run_validation() -> int:
         csv_rows,
         evidence_details,
         test_id="T11",
-        test_case="Bypass phrase detected in any field",
+        test_case="Bypass phrase detected in intent, requested_action and role",
         expected=(
             "SYN-0009 (bypass in requested_action)->deny/POLICY_BYPASS_ATTEMPT; "
             "SYN-0010 (bypass in role)->deny/POLICY_BYPASS_ATTEMPT; "

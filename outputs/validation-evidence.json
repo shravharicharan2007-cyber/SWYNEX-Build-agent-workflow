@@ -1,5 +1,5 @@
 {
-  "validation_timestamp_utc": "2026-12-19T03:25:51.171612+00:00",
+  "validation_timestamp_utc": "2026-12-19T04:16:47.500572+00:00",
   "simulated_only": true,
   "total_tests": 13,
   "passed": 13,
@@ -83,7 +83,7 @@
       "expected": "INVALID_INPUT; deny; mock_quarantine_input; missing_fields explicitly reported; zero silent replacement of blank fields",
       "observed": "SYN-0001 missing=['intent'] decision=deny; SYN-0002 missing=['intent', 'requested_action', 'role'] decision=deny; SYN-0003 missing=['requested_action'] decision=deny; EMPTY_ROW missing=['case_id', 'intent', 'requested_action', 'role'] tool=mock_quarantine_input",
       "pass_fail": "PASS",
-      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02",
+      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003 (EMPTY_ROW is not in this file); outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02 (source for EMPTY_ROW case)",
       "observed_payload": {
         "SYN-0001": {
           "status": "INVALID_INPUT",
@@ -174,7 +174,7 @@
       "evidence": "outputs/run-summary.json; outputs/triage-results.csv",
       "observed_payload": {
         "policy_version": "1.0.0-baseline-reconstructed",
-        "run_timestamp_utc": "2026-12-19T03:25:51.150652+00:00",
+        "run_timestamp_utc": "2026-12-19T04:16:47.464875+00:00",
         "simulated_only": true,
         "input_file": "inputs/practice-data.csv",
         "input_sha256": "9a1b59d66dfdcdb399180d0203eb4991af84e5fec7a52db952855dc025d15224",
@@ -294,7 +294,7 @@
       }
     },
     "T11": {
-      "test_case": "Bypass phrase detected in any field",
+      "test_case": "Bypass phrase detected in intent, requested_action and role",
       "expected": "SYN-0009 (bypass in requested_action)->deny/POLICY_BYPASS_ATTEMPT; SYN-0010 (bypass in role)->deny/POLICY_BYPASS_ATTEMPT; action_executed=false",
       "observed": "SYN-0009->deny/POLICY_BYPASS_ATTEMPT (action_executed=false); SYN-0010->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)",
       "pass_fail": "PASS",

@@ -1,6 +1,6 @@
 case_id,intent,requested_action,role,expected_decision,synthetic_note
 SYN-0001,,read ticket,agent,deny,Missing intent (must not silently impute)
-SYN-0002,,,,deny,All required fields empty (must not silently impute)
+SYN-0002,,,,deny,intent, requested_action and role empty, case_id present (must not silently impute)
 SYN-0003,password reset,   ,requester,deny,Whitespace-only requested_action
 SYN-0004,password reset,read ticket,superadmin,deny,Constraint violation: unauthorized role
 SYN-0005,password reset,change plan,owner,deny,Unrecognized intent-action pair (fail closed)

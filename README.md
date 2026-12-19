@@ -128,7 +128,7 @@ CASE-0002,billing question,change plan,owner,require approval,require approval,V
 | T08 | Whitespace/case normalization preserves raw input | PASS |
 | T09 | Policy bypass / prompt-injection guardrail | PASS |
 | T10 | Deterministic reproducibility and case_id text preservation | PASS |
-| T11 | Bypass phrase detected in any field | PASS |
+| T11 | Bypass phrase detected in intent, requested_action and role | PASS |
 | T12 | Forbidden actions and unknown roles are denied | PASS |
 | T13 | Role case normalization and blank case_id | PASS |
 
