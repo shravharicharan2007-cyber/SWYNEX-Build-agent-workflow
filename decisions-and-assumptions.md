@@ -3,7 +3,7 @@
 ## Inputs Used (supplied only)
 
 All data is synthetic/fictional. The following inputs came from `Swynex task 2 info/`:
-- `practice-data.json (a copy of the supplied mock-input.json, verified identical in content)` — 24 practice records (CASE-0001..CASE-0024)
+- `practice-data.json` (a copy of the supplied mock-input.json, verified identical in content) — 24 practice records (CASE-0001..CASE-0024)
 - `practice-data.csv` — identical 24 records in CSV form
 - `data-dictionary.csv` — field definitions
 - `validation-template.csv` — test schema supplied with rows T01 to T03; rows T04 to T13 were added by the author
