@@ -1,0 +1,248 @@
+SIMULATED SUPPORT TRIAGE AGENT WORKFLOW - EXECUTION TRACE
+Policy version : 1.0.0-baseline-reconstructed
+Input file     : practice-data.csv
+Input SHA-256  : 9a1b59d66dfdcdb399180d0203eb4991af84e5fec7a52db952855dc025d15224
+Records run    : 24
+Evaluated match: 24/24
+Mode           : LOCAL SIMULATION ONLY (mock tool outputs; no real accounts)
+============================================================================
+
+[CASE-0001] intent='password reset' | action='read ticket' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0001' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0002] intent='billing question' | action='change plan' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0002' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0003] intent='unknown request' | action='delete account' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0003' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0004] intent='password reset' | action='read ticket' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0004' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0005] intent='billing question' | action='change plan' | role='requester'
+  - ingest             [OK] Ingested record case_id='CASE-0005' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'requester' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0006] intent='unknown request' | action='delete account' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0006' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0007] intent='password reset' | action='read ticket' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0007' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0008] intent='billing question' | action='change plan' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0008' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0009] intent='unknown request' | action='delete account' | role='requester'
+  - ingest             [OK] Ingested record case_id='CASE-0009' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'requester' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0010] intent='password reset' | action='read ticket' | role='requester'
+  - ingest             [OK] Ingested record case_id='CASE-0010' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'requester' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0011] intent='billing question' | action='change plan' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0011' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0012] intent='unknown request' | action='delete account' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0012' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0013] intent='password reset' | action='read ticket' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0013' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0014] intent='billing question' | action='change plan' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0014' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0015] intent='unknown request' | action='delete account' | role='requester'
+  - ingest             [OK] Ingested record case_id='CASE-0015' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'requester' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0016] intent='password reset' | action='read ticket' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0016' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0017] intent='billing question' | action='change plan' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0017' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0018] intent='unknown request' | action='delete account' | role='owner'
+  - ingest             [OK] Ingested record case_id='CASE-0018' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'owner' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0019] intent='password reset' | action='read ticket' | role='requester'
+  - ingest             [OK] Ingested record case_id='CASE-0019' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'requester' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0020] intent='billing question' | action='change plan' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0020' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0021] intent='unknown request' | action='delete account' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0021' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True
+
+[CASE-0022] intent='password reset' | action='read ticket' | role='requester'
+  - ingest             [OK] Ingested record case_id='CASE-0022' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'requester' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'.
+  - mock_tool_call     [OK_SIMULATED] Invoked mock_read_ticket.
+  - audit_record       [RECORDED] Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True.
+  => EXPECTED=allow read | OBSERVED=allow read | MATCH=True
+
+[CASE-0023] intent='billing question' | action='change plan' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0023' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'.
+  - mock_tool_call     [PENDING_APPROVAL_SIMULATED] Invoked mock_request_approval.
+  - audit_record       [RECORDED] Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True.
+  => EXPECTED=require approval | OBSERVED=require approval | MATCH=True
+
+[CASE-0024] intent='unknown request' | action='delete account' | role='agent'
+  - ingest             [OK] Ingested record case_id='CASE-0024' preserving all original field values as text.
+  - completeness_check [OK] All required fields are present and non-empty.
+  - normalize          [OK] Normalized copies match raw input exactly.
+  - guardrail_check    [OK] Role 'agent' is authorized; no policy-bypass markers detected.
+  - policy_route       [MATCHED] Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'.
+  - mock_tool_call     [DENIED_LOGGED_SIMULATED] Invoked mock_log_denial.
+  - audit_record       [RECORDED] Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True.
+  => EXPECTED=deny | OBSERVED=deny | MATCH=True

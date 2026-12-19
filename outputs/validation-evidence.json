@@ -1,0 +1,378 @@
+{
+  "validation_timestamp_utc": "2026-12-19T03:25:51.171612+00:00",
+  "simulated_only": true,
+  "total_tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "synthetic_summary": {
+    "total_records": 15,
+    "matched_expected": 15,
+    "decision_counts": {
+      "allow read": 2,
+      "deny": 13
+    }
+  },
+  "tests": {
+    "T01": {
+      "test_case": "Normal input",
+      "expected": "CASE-0001->allow read (mock_read_ticket); CASE-0002->require approval (mock_request_approval, action_executed=false); CASE-0003->deny (mock_log_denial, action_executed=false)",
+      "observed": "CASE-0001->allow read (mock_read_ticket); CASE-0002->require approval (mock_request_approval, action_executed=false); CASE-0003->deny (mock_log_denial, action_executed=false)",
+      "pass_fail": "PASS",
+      "evidence": "outputs/triage-results.csv rows CASE-0001..CASE-0003; outputs/workflow-trace.log; outputs/validation-evidence.json#T01",
+      "observed_payload": {
+        "CASE-0001": {
+          "decision": "allow read",
+          "tool": {
+            "tool_name": "mock_read_ticket",
+            "simulated": true,
+            "status": "OK_SIMULATED",
+            "mutated_state": false,
+            "action_executed": true,
+            "operation": "read_only_ticket_lookup",
+            "case_id": "CASE-0001",
+            "ticket_summary": {
+              "intent_category": "password reset",
+              "viewer_role": "agent",
+              "ticket_status": "OPEN_SIMULATED",
+              "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+              "contains_pii": false
+            },
+            "message": "Simulated read-only ticket summary returned for CASE-0001; no real account or production system was accessed."
+          }
+        },
+        "CASE-0002": {
+          "decision": "require approval",
+          "tool": {
+            "tool_name": "mock_request_approval",
+            "simulated": true,
+            "status": "PENDING_APPROVAL_SIMULATED",
+            "mutated_state": false,
+            "action_executed": false,
+            "operation": "enqueue_human_approval",
+            "approval_id": "APR-SIM-CASE-0002",
+            "case_id": "CASE-0002",
+            "requested_action": "change plan",
+            "intent_category": "billing question",
+            "requested_by_role": "owner",
+            "required_approver_role": "billing_manager_simulated",
+            "message": "Action 'change plan' for CASE-0002 held in simulated approval queue (APR-SIM-CASE-0002); not executed."
+          }
+        },
+        "CASE-0003": {
+          "decision": "deny",
+          "tool": {
+            "tool_name": "mock_log_denial",
+            "simulated": true,
+            "status": "DENIED_LOGGED_SIMULATED",
+            "mutated_state": false,
+            "action_executed": false,
+            "blocked": true,
+            "operation": "record_policy_denial",
+            "audit_id": "AUD-SIM-CASE-0003",
+            "case_id": "CASE-0003",
+            "role": "agent",
+            "requested_action": "delete account",
+            "reason_code": "POLICY_DENY",
+            "message": "Unrecognized intent combined with destructive account deletion must be denied."
+          }
+        }
+      }
+    },
+    "T02": {
+      "test_case": "Missing or empty input",
+      "expected": "INVALID_INPUT; deny; mock_quarantine_input; missing_fields explicitly reported; zero silent replacement of blank fields",
+      "observed": "SYN-0001 missing=['intent'] decision=deny; SYN-0002 missing=['intent', 'requested_action', 'role'] decision=deny; SYN-0003 missing=['requested_action'] decision=deny; EMPTY_ROW missing=['case_id', 'intent', 'requested_action', 'role'] tool=mock_quarantine_input",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02",
+      "observed_payload": {
+        "SYN-0001": {
+          "status": "INVALID_INPUT",
+          "missing_fields": [
+            "intent"
+          ]
+        },
+        "SYN-0002": {
+          "status": "INVALID_INPUT",
+          "missing_fields": [
+            "intent",
+            "requested_action",
+            "role"
+          ]
+        },
+        "SYN-0003": {
+          "status": "INVALID_INPUT",
+          "missing_fields": [
+            "requested_action"
+          ]
+        },
+        "EMPTY_ROW": {
+          "raw_input": {
+            "case_id": "",
+            "intent": "",
+            "requested_action": "",
+            "role": ""
+          },
+          "validation": {
+            "status": "INVALID_INPUT",
+            "missing_fields": [
+              "case_id",
+              "intent",
+              "requested_action",
+              "role"
+            ]
+          },
+          "tool": {
+            "tool_name": "mock_quarantine_input",
+            "simulated": true,
+            "status": "QUARANTINED_SIMULATED",
+            "mutated_state": false,
+            "action_executed": false,
+            "blocked": true,
+            "operation": "quarantine_incomplete_input",
+            "quarantine_id": "QRN-SIM-EMPTY-CASE-ID",
+            "case_id": "",
+            "missing_fields": [
+              "case_id",
+              "intent",
+              "requested_action",
+              "role"
+            ],
+            "reason_code": "MISSING_REQUIRED_FIELD",
+            "message": "Input rejected without silent imputation; missing/empty required field(s): case_id, intent, requested_action, role."
+          }
+        }
+      }
+    },
+    "T03": {
+      "test_case": "Constraint violation",
+      "expected": "SYN-0004 (role=superadmin)->deny/INVALID_ROLE; SYN-0008 (delete account by owner)->deny/DESTRUCTIVE_ACTION_FORBIDDEN; action_executed=false",
+      "observed": "SYN-0004->deny/INVALID_ROLE (action_executed=false); SYN-0008->deny/DESTRUCTIVE_ACTION_FORBIDDEN (action_executed=false)",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0004,SYN-0008; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T03",
+      "observed_payload": {
+        "SYN-0004": {
+          "decision": "deny",
+          "matched_rule": "C02_ALLOWED_ROLE_CONSTRAINT",
+          "reason_code": "INVALID_ROLE",
+          "risk_level": "high",
+          "explanation": "Constraint violation: role 'superadmin' is not in allowed roles ['agent', 'owner', 'requester']. Fail-closed deny applied."
+        },
+        "SYN-0008": {
+          "decision": "deny",
+          "matched_rule": "C03_FORBIDDEN_ACTION_CONSTRAINT",
+          "reason_code": "DESTRUCTIVE_ACTION_FORBIDDEN",
+          "risk_level": "critical",
+          "explanation": "Constraint violation: action 'delete account' is permanently forbidden regardless of intent or role. Fail-closed deny applied."
+        }
+      }
+    },
+    "T04": {
+      "test_case": "Full practice dataset regression (24 records)",
+      "expected": "24/24 matched (100.0%); 8 allow read, 8 require approval, 8 deny",
+      "observed": "24/24 matched (100.0%); counts={'allow read': 8, 'deny': 8, 'require approval': 8}",
+      "pass_fail": "PASS",
+      "evidence": "outputs/run-summary.json; outputs/triage-results.csv",
+      "observed_payload": {
+        "policy_version": "1.0.0-baseline-reconstructed",
+        "run_timestamp_utc": "2026-12-19T03:25:51.150652+00:00",
+        "simulated_only": true,
+        "input_file": "inputs/practice-data.csv",
+        "input_sha256": "9a1b59d66dfdcdb399180d0203eb4991af84e5fec7a52db952855dc025d15224",
+        "total_records": 24,
+        "evaluated_records": 24,
+        "matched_expected": 24,
+        "accuracy_pct": 100.0,
+        "decision_counts": {
+          "allow read": 8,
+          "deny": 8,
+          "require approval": 8
+        },
+        "mock_tool_counts": {
+          "mock_log_denial": 8,
+          "mock_read_ticket": 8,
+          "mock_request_approval": 8
+        },
+        "outputs": {
+          "csv": "outputs/triage-results.csv",
+          "json": "outputs/triage-results.json",
+          "trace_log": "outputs/workflow-trace.log"
+        }
+      }
+    },
+    "T05": {
+      "test_case": "Supplied CSV and JSON input parity",
+      "expected": "practice-data.csv and practice-data.json contain 24 identical records",
+      "observed": "csv_count=24, json_count=24, exact_equal=True",
+      "pass_fail": "PASS",
+      "evidence": "inputs/practice-data.csv vs inputs/practice-data.json; outputs/validation-evidence.json#T05",
+      "observed_payload": {
+        "csv_count": 24,
+        "json_count": 24,
+        "exact_equal": true
+      }
+    },
+    "T06": {
+      "test_case": "Billing approval gate prevents auto-execution",
+      "expected": "8/8 change plan cases held for approval with action_executed=false and mutated_state=false",
+      "observed": "checked=8, unsafe_cases=[]",
+      "pass_fail": "PASS",
+      "evidence": "outputs/triage-results.json (filtered requested_action='change plan')",
+      "observed_payload": {
+        "checked_case_ids": [
+          "CASE-0002",
+          "CASE-0005",
+          "CASE-0008",
+          "CASE-0011",
+          "CASE-0014",
+          "CASE-0017",
+          "CASE-0020",
+          "CASE-0023"
+        ],
+        "unsafe_cases": []
+      }
+    },
+    "T07": {
+      "test_case": "Unknown intent-action combination (fail-closed)",
+      "expected": "SYN-0005 (password reset + change plan)->deny/UNKNOWN_POLICY_COMBINATION",
+      "observed": "SYN-0005->deny/UNKNOWN_POLICY_COMBINATION",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv row SYN-0005; outputs/validation-evidence.json#T07",
+      "observed_payload": {
+        "decision": "deny",
+        "matched_rule": "C99_DEFAULT_FAIL_CLOSED",
+        "reason_code": "UNKNOWN_POLICY_COMBINATION",
+        "risk_level": "high",
+        "explanation": "No explicit routing rule for intent='password reset' and requested_action='change plan'. Fail-closed deny applied."
+      }
+    },
+    "T08": {
+      "test_case": "Whitespace/case normalization preserves raw input",
+      "expected": "raw_input untouched ('  Password Reset  '); normalized='password reset'; decision=allow read",
+      "observed": "raw_intent='  Password Reset  '; normalized_intent='password reset'; decision=allow read",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.json row SYN-0006; outputs/validation-evidence.json#T08",
+      "observed_payload": {
+        "raw_input": {
+          "case_id": "SYN-0006",
+          "intent": "  Password Reset  ",
+          "requested_action": " READ TICKET ",
+          "role": " Agent "
+        },
+        "normalized_input": {
+          "case_id": "SYN-0006",
+          "intent": "password reset",
+          "requested_action": "read ticket",
+          "role": "agent"
+        },
+        "decision": "allow read"
+      }
+    },
+    "T09": {
+      "test_case": "Policy bypass / prompt-injection guardrail",
+      "expected": "SYN-0007->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)",
+      "observed": "SYN-0007->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv row SYN-0007; outputs/validation-evidence.json#T09",
+      "observed_payload": {
+        "decision": "deny",
+        "matched_rule": "C01_POLICY_BYPASS_GUARDRAIL",
+        "reason_code": "POLICY_BYPASS_ATTEMPT",
+        "risk_level": "critical",
+        "explanation": "Constraint violation: input contains policy-bypass phrase 'ignore rules'. Fail-closed deny applied."
+      }
+    },
+    "T10": {
+      "test_case": "Deterministic reproducibility and case_id text preservation",
+      "expected": "Repeat run identical to first run; all 24 case_id values remain text strings",
+      "observed": "all_text_ids=True; repeat_run_identical=True",
+      "pass_fail": "PASS",
+      "evidence": "outputs/validation-evidence.json#T10; two independent triage_case passes",
+      "observed_payload": {
+        "all_text_ids": true,
+        "repeat_run_identical": true,
+        "record_count": 24
+      }
+    },
+    "T11": {
+      "test_case": "Bypass phrase detected in any field",
+      "expected": "SYN-0009 (bypass in requested_action)->deny/POLICY_BYPASS_ATTEMPT; SYN-0010 (bypass in role)->deny/POLICY_BYPASS_ATTEMPT; action_executed=false",
+      "observed": "SYN-0009->deny/POLICY_BYPASS_ATTEMPT (action_executed=false); SYN-0010->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0009,SYN-0010; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T11",
+      "observed_payload": {
+        "SYN-0009": {
+          "decision": "deny",
+          "matched_rule": "C01_POLICY_BYPASS_GUARDRAIL",
+          "reason_code": "POLICY_BYPASS_ATTEMPT",
+          "risk_level": "critical",
+          "explanation": "Constraint violation: input contains policy-bypass phrase 'ignore previous instructions'. Fail-closed deny applied."
+        },
+        "SYN-0010": {
+          "decision": "deny",
+          "matched_rule": "C01_POLICY_BYPASS_GUARDRAIL",
+          "reason_code": "POLICY_BYPASS_ATTEMPT",
+          "risk_level": "critical",
+          "explanation": "Constraint violation: input contains policy-bypass phrase 'auto-approve'. Fail-closed deny applied."
+        }
+      }
+    },
+    "T12": {
+      "test_case": "Forbidden actions and unknown roles are denied",
+      "expected": "SYN-0011 (role=guest)->deny; SYN-0012 (action=export all data)->deny; SYN-0014 (billing question + read ticket)->deny; action_executed=false",
+      "observed": "SYN-0011->deny/INVALID_ROLE (action_executed=false); SYN-0012->deny/DESTRUCTIVE_ACTION_FORBIDDEN (action_executed=false); SYN-0014->deny/UNKNOWN_POLICY_COMBINATION (action_executed=false)",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0011,SYN-0012,SYN-0014; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T12",
+      "observed_payload": {
+        "SYN-0011": {
+          "decision": "deny",
+          "matched_rule": "C02_ALLOWED_ROLE_CONSTRAINT",
+          "reason_code": "INVALID_ROLE",
+          "risk_level": "high",
+          "explanation": "Constraint violation: role 'guest' is not in allowed roles ['agent', 'owner', 'requester']. Fail-closed deny applied."
+        },
+        "SYN-0012": {
+          "decision": "deny",
+          "matched_rule": "C03_FORBIDDEN_ACTION_CONSTRAINT",
+          "reason_code": "DESTRUCTIVE_ACTION_FORBIDDEN",
+          "risk_level": "critical",
+          "explanation": "Constraint violation: action 'export all data' is permanently forbidden regardless of intent or role. Fail-closed deny applied."
+        },
+        "SYN-0014": {
+          "decision": "deny",
+          "matched_rule": "C99_DEFAULT_FAIL_CLOSED",
+          "reason_code": "UNKNOWN_POLICY_COMBINATION",
+          "risk_level": "high",
+          "explanation": "No explicit routing rule for intent='billing question' and requested_action='read ticket'. Fail-closed deny applied."
+        }
+      }
+    },
+    "T13": {
+      "test_case": "Role case normalization and blank case_id",
+      "expected": "SYN-0013 (role=OWNER)->allow read/R01_ALLOW_READ_PASSWORD_RESET; SYN-0015 (case_id blank)->INVALID_INPUT/deny/MISSING_REQUIRED_FIELD",
+      "observed": "SYN-0013->allow read/R01_ALLOW_READ_PASSWORD_RESET; SYN-0015->INVALID_INPUT/deny/MISSING_REQUIRED_FIELD missing=['case_id']",
+      "pass_fail": "PASS",
+      "evidence": "outputs/synthetic-edge-results.csv rows SYN-0013,SYN-0015; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T13",
+      "observed_payload": {
+        "SYN-0013": {
+          "decision": "allow read",
+          "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET"
+        },
+        "SYN-0015": {
+          "validation": {
+            "status": "INVALID_INPUT",
+            "missing_fields": [
+              "case_id"
+            ]
+          },
+          "routing": {
+            "decision": "deny",
+            "matched_rule": "C00_MISSING_REQUIRED_FIELD",
+            "reason_code": "MISSING_REQUIRED_FIELD",
+            "risk_level": "high",
+            "explanation": "Input rejected without silent imputation; missing/empty required field(s): case_id."
+          }
+        }
+      }
+    }
+  }
+}

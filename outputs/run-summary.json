@@ -1,0 +1,26 @@
+{
+  "policy_version": "1.0.0-baseline-reconstructed",
+  "run_timestamp_utc": "2026-12-19T03:25:51.150652+00:00",
+  "simulated_only": true,
+  "input_file": "inputs/practice-data.csv",
+  "input_sha256": "9a1b59d66dfdcdb399180d0203eb4991af84e5fec7a52db952855dc025d15224",
+  "total_records": 24,
+  "evaluated_records": 24,
+  "matched_expected": 24,
+  "accuracy_pct": 100.0,
+  "decision_counts": {
+    "allow read": 8,
+    "deny": 8,
+    "require approval": 8
+  },
+  "mock_tool_counts": {
+    "mock_log_denial": 8,
+    "mock_read_ticket": 8,
+    "mock_request_approval": 8
+  },
+  "outputs": {
+    "csv": "outputs/triage-results.csv",
+    "json": "outputs/triage-results.json",
+    "trace_log": "outputs/workflow-trace.log"
+  }
+}

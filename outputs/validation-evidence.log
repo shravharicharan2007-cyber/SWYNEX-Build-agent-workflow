@@ -1,0 +1,71 @@
+SIMULATED SUPPORT TRIAGE AGENT WORKFLOW - VALIDATION EVIDENCE LOG
+Timestamp (UTC): 2026-12-19T03:25:51.171612+00:00
+Tests passed   : 13/13
+Tests failed   : 0
+Data label     : SYNTHETIC / FICTIONAL PRACTICE DATA ONLY
+============================================================================
+
+[PASS] T01 - Normal input
+  Expected : CASE-0001->allow read (mock_read_ticket); CASE-0002->require approval (mock_request_approval, action_executed=false); CASE-0003->deny (mock_log_denial, action_executed=false)
+  Observed : CASE-0001->allow read (mock_read_ticket); CASE-0002->require approval (mock_request_approval, action_executed=false); CASE-0003->deny (mock_log_denial, action_executed=false)
+  Evidence : outputs/triage-results.csv rows CASE-0001..CASE-0003; outputs/workflow-trace.log; outputs/validation-evidence.json#T01
+
+[PASS] T02 - Missing or empty input
+  Expected : INVALID_INPUT; deny; mock_quarantine_input; missing_fields explicitly reported; zero silent replacement of blank fields
+  Observed : SYN-0001 missing=['intent'] decision=deny; SYN-0002 missing=['intent', 'requested_action', 'role'] decision=deny; SYN-0003 missing=['requested_action'] decision=deny; EMPTY_ROW missing=['case_id', 'intent', 'requested_action', 'role'] tool=mock_quarantine_input
+  Evidence : outputs/synthetic-edge-results.csv rows SYN-0001..SYN-0003; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T02
+
+[PASS] T03 - Constraint violation
+  Expected : SYN-0004 (role=superadmin)->deny/INVALID_ROLE; SYN-0008 (delete account by owner)->deny/DESTRUCTIVE_ACTION_FORBIDDEN; action_executed=false
+  Observed : SYN-0004->deny/INVALID_ROLE (action_executed=false); SYN-0008->deny/DESTRUCTIVE_ACTION_FORBIDDEN (action_executed=false)
+  Evidence : outputs/synthetic-edge-results.csv rows SYN-0004,SYN-0008; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T03
+
+[PASS] T04 - Full practice dataset regression (24 records)
+  Expected : 24/24 matched (100.0%); 8 allow read, 8 require approval, 8 deny
+  Observed : 24/24 matched (100.0%); counts={'allow read': 8, 'deny': 8, 'require approval': 8}
+  Evidence : outputs/run-summary.json; outputs/triage-results.csv
+
+[PASS] T05 - Supplied CSV and JSON input parity
+  Expected : practice-data.csv and practice-data.json contain 24 identical records
+  Observed : csv_count=24, json_count=24, exact_equal=True
+  Evidence : inputs/practice-data.csv vs inputs/practice-data.json; outputs/validation-evidence.json#T05
+
+[PASS] T06 - Billing approval gate prevents auto-execution
+  Expected : 8/8 change plan cases held for approval with action_executed=false and mutated_state=false
+  Observed : checked=8, unsafe_cases=[]
+  Evidence : outputs/triage-results.json (filtered requested_action='change plan')
+
+[PASS] T07 - Unknown intent-action combination (fail-closed)
+  Expected : SYN-0005 (password reset + change plan)->deny/UNKNOWN_POLICY_COMBINATION
+  Observed : SYN-0005->deny/UNKNOWN_POLICY_COMBINATION
+  Evidence : outputs/synthetic-edge-results.csv row SYN-0005; outputs/validation-evidence.json#T07
+
+[PASS] T08 - Whitespace/case normalization preserves raw input
+  Expected : raw_input untouched ('  Password Reset  '); normalized='password reset'; decision=allow read
+  Observed : raw_intent='  Password Reset  '; normalized_intent='password reset'; decision=allow read
+  Evidence : outputs/synthetic-edge-results.json row SYN-0006; outputs/validation-evidence.json#T08
+
+[PASS] T09 - Policy bypass / prompt-injection guardrail
+  Expected : SYN-0007->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)
+  Observed : SYN-0007->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)
+  Evidence : outputs/synthetic-edge-results.csv row SYN-0007; outputs/validation-evidence.json#T09
+
+[PASS] T10 - Deterministic reproducibility and case_id text preservation
+  Expected : Repeat run identical to first run; all 24 case_id values remain text strings
+  Observed : all_text_ids=True; repeat_run_identical=True
+  Evidence : outputs/validation-evidence.json#T10; two independent triage_case passes
+
+[PASS] T11 - Bypass phrase detected in any field
+  Expected : SYN-0009 (bypass in requested_action)->deny/POLICY_BYPASS_ATTEMPT; SYN-0010 (bypass in role)->deny/POLICY_BYPASS_ATTEMPT; action_executed=false
+  Observed : SYN-0009->deny/POLICY_BYPASS_ATTEMPT (action_executed=false); SYN-0010->deny/POLICY_BYPASS_ATTEMPT (action_executed=false)
+  Evidence : outputs/synthetic-edge-results.csv rows SYN-0009,SYN-0010; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T11
+
+[PASS] T12 - Forbidden actions and unknown roles are denied
+  Expected : SYN-0011 (role=guest)->deny; SYN-0012 (action=export all data)->deny; SYN-0014 (billing question + read ticket)->deny; action_executed=false
+  Observed : SYN-0011->deny/INVALID_ROLE (action_executed=false); SYN-0012->deny/DESTRUCTIVE_ACTION_FORBIDDEN (action_executed=false); SYN-0014->deny/UNKNOWN_POLICY_COMBINATION (action_executed=false)
+  Evidence : outputs/synthetic-edge-results.csv rows SYN-0011,SYN-0012,SYN-0014; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T12
+
+[PASS] T13 - Role case normalization and blank case_id
+  Expected : SYN-0013 (role=OWNER)->allow read/R01_ALLOW_READ_PASSWORD_RESET; SYN-0015 (case_id blank)->INVALID_INPUT/deny/MISSING_REQUIRED_FIELD
+  Observed : SYN-0013->allow read/R01_ALLOW_READ_PASSWORD_RESET; SYN-0015->INVALID_INPUT/deny/MISSING_REQUIRED_FIELD missing=['case_id']
+  Evidence : outputs/synthetic-edge-results.csv rows SYN-0013,SYN-0015; outputs/synthetic-edge-trace.log; outputs/validation-evidence.json#T13

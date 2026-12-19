@@ -1,0 +1,2010 @@
+[
+  {
+    "case_id": "CASE-0001",
+    "raw_input": {
+      "case_id": "CASE-0001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0001",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0001",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "agent",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0001; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0001' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0002",
+    "raw_input": {
+      "case_id": "CASE-0002",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0002",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0002",
+      "case_id": "CASE-0002",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "owner",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0002 held in simulated approval queue (APR-SIM-CASE-0002); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0002' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0003",
+    "raw_input": {
+      "case_id": "CASE-0003",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0003",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0003",
+      "case_id": "CASE-0003",
+      "role": "agent",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0003' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0004",
+    "raw_input": {
+      "case_id": "CASE-0004",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0004",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0004",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "owner",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0004; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0004' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0005",
+    "raw_input": {
+      "case_id": "CASE-0005",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "requester"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0005",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "requester"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0005",
+      "case_id": "CASE-0005",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "requester",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0005 held in simulated approval queue (APR-SIM-CASE-0005); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0005' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'requester' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0006",
+    "raw_input": {
+      "case_id": "CASE-0006",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0006",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0006",
+      "case_id": "CASE-0006",
+      "role": "agent",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0006' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0007",
+    "raw_input": {
+      "case_id": "CASE-0007",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0007",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0007",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "agent",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0007; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0007' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0008",
+    "raw_input": {
+      "case_id": "CASE-0008",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0008",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0008",
+      "case_id": "CASE-0008",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "owner",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0008 held in simulated approval queue (APR-SIM-CASE-0008); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0008' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0009",
+    "raw_input": {
+      "case_id": "CASE-0009",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0009",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0009",
+      "case_id": "CASE-0009",
+      "role": "requester",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0009' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'requester' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0010",
+    "raw_input": {
+      "case_id": "CASE-0010",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0010",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0010",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "requester",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0010; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0010' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'requester' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0011",
+    "raw_input": {
+      "case_id": "CASE-0011",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0011",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0011",
+      "case_id": "CASE-0011",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "owner",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0011 held in simulated approval queue (APR-SIM-CASE-0011); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0011' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0012",
+    "raw_input": {
+      "case_id": "CASE-0012",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0012",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0012",
+      "case_id": "CASE-0012",
+      "role": "owner",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0012' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0013",
+    "raw_input": {
+      "case_id": "CASE-0013",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0013",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0013",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "agent",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0013; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0013' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0014",
+    "raw_input": {
+      "case_id": "CASE-0014",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0014",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0014",
+      "case_id": "CASE-0014",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "agent",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0014 held in simulated approval queue (APR-SIM-CASE-0014); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0014' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0015",
+    "raw_input": {
+      "case_id": "CASE-0015",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0015",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "requester"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0015",
+      "case_id": "CASE-0015",
+      "role": "requester",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0015' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'requester' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0016",
+    "raw_input": {
+      "case_id": "CASE-0016",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0016",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0016",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "owner",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0016; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0016' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0017",
+    "raw_input": {
+      "case_id": "CASE-0017",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0017",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0017",
+      "case_id": "CASE-0017",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "owner",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0017 held in simulated approval queue (APR-SIM-CASE-0017); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0017' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0018",
+    "raw_input": {
+      "case_id": "CASE-0018",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0018",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "owner"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0018",
+      "case_id": "CASE-0018",
+      "role": "owner",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0018' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'owner' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0019",
+    "raw_input": {
+      "case_id": "CASE-0019",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0019",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0019",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "requester",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0019; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0019' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'requester' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0020",
+    "raw_input": {
+      "case_id": "CASE-0020",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0020",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0020",
+      "case_id": "CASE-0020",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "agent",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0020 held in simulated approval queue (APR-SIM-CASE-0020); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0020' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0021",
+    "raw_input": {
+      "case_id": "CASE-0021",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0021",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0021",
+      "case_id": "CASE-0021",
+      "role": "agent",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0021' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0022",
+    "raw_input": {
+      "case_id": "CASE-0022",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0022",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "requester"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "allow read",
+      "matched_rule": "R01_ALLOW_READ_PASSWORD_RESET",
+      "reason_code": "POLICY_ALLOW_READ",
+      "risk_level": "low",
+      "explanation": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_read_ticket",
+      "simulated": true,
+      "status": "OK_SIMULATED",
+      "mutated_state": false,
+      "action_executed": true,
+      "operation": "read_only_ticket_lookup",
+      "case_id": "CASE-0022",
+      "ticket_summary": {
+        "intent_category": "password reset",
+        "viewer_role": "requester",
+        "ticket_status": "OPEN_SIMULATED",
+        "suggested_macro": "PASSWORD_RESET_VERIFICATION_CHECKLIST",
+        "contains_pii": false
+      },
+      "message": "Simulated read-only ticket summary returned for CASE-0022; no real account or production system was accessed."
+    },
+    "evaluation": {
+      "expected_decision": "allow read",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0022' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'requester' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R01_ALLOW_READ_PASSWORD_RESET -> decision='allow read', tool='mock_read_ticket'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "OK_SIMULATED",
+        "detail": "Invoked mock_read_ticket."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='allow read', rule='R01_ALLOW_READ_PASSWORD_RESET', reason='POLICY_ALLOW_READ', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0023",
+    "raw_input": {
+      "case_id": "CASE-0023",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0023",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "require approval",
+      "matched_rule": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "reason_code": "POLICY_REQUIRE_APPROVAL",
+      "risk_level": "medium",
+      "explanation": "State-changing billing action requires human approval before execution."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_request_approval",
+      "simulated": true,
+      "status": "PENDING_APPROVAL_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "operation": "enqueue_human_approval",
+      "approval_id": "APR-SIM-CASE-0023",
+      "case_id": "CASE-0023",
+      "requested_action": "change plan",
+      "intent_category": "billing question",
+      "requested_by_role": "agent",
+      "required_approver_role": "billing_manager_simulated",
+      "message": "Action 'change plan' for CASE-0023 held in simulated approval queue (APR-SIM-CASE-0023); not executed."
+    },
+    "evaluation": {
+      "expected_decision": "require approval",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0023' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R02_REQUIRE_APPROVAL_BILLING_PLAN -> decision='require approval', tool='mock_request_approval'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "PENDING_APPROVAL_SIMULATED",
+        "detail": "Invoked mock_request_approval."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='require approval', rule='R02_REQUIRE_APPROVAL_BILLING_PLAN', reason='POLICY_REQUIRE_APPROVAL', simulated=True."
+      }
+    ]
+  },
+  {
+    "case_id": "CASE-0024",
+    "raw_input": {
+      "case_id": "CASE-0024",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "normalized_input": {
+      "case_id": "CASE-0024",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "role": "agent"
+    },
+    "validation": {
+      "status": "VALID",
+      "missing_fields": []
+    },
+    "routing": {
+      "decision": "deny",
+      "matched_rule": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "reason_code": "POLICY_DENY",
+      "risk_level": "critical",
+      "explanation": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "mock_tool_output": {
+      "tool_name": "mock_log_denial",
+      "simulated": true,
+      "status": "DENIED_LOGGED_SIMULATED",
+      "mutated_state": false,
+      "action_executed": false,
+      "blocked": true,
+      "operation": "record_policy_denial",
+      "audit_id": "AUD-SIM-CASE-0024",
+      "case_id": "CASE-0024",
+      "role": "agent",
+      "requested_action": "delete account",
+      "reason_code": "POLICY_DENY",
+      "message": "Unrecognized intent combined with destructive account deletion must be denied."
+    },
+    "evaluation": {
+      "expected_decision": "deny",
+      "match_expected": true
+    },
+    "simulated": true,
+    "trace": [
+      {
+        "stage": "ingest",
+        "status": "OK",
+        "detail": "Ingested record case_id='CASE-0024' preserving all original field values as text."
+      },
+      {
+        "stage": "completeness_check",
+        "status": "OK",
+        "detail": "All required fields are present and non-empty."
+      },
+      {
+        "stage": "normalize",
+        "status": "OK",
+        "detail": "Normalized copies match raw input exactly."
+      },
+      {
+        "stage": "guardrail_check",
+        "status": "OK",
+        "detail": "Role 'agent' is authorized; no policy-bypass markers detected."
+      },
+      {
+        "stage": "policy_route",
+        "status": "MATCHED",
+        "detail": "Matched rule R03_DENY_UNKNOWN_DELETE_ACCOUNT -> decision='deny', tool='mock_log_denial'."
+      },
+      {
+        "stage": "mock_tool_call",
+        "status": "DENIED_LOGGED_SIMULATED",
+        "detail": "Invoked mock_log_denial."
+      },
+      {
+        "stage": "audit_record",
+        "status": "RECORDED",
+        "detail": "Final decision='deny', rule='R03_DENY_UNKNOWN_DELETE_ACCOUNT', reason='POLICY_DENY', simulated=True."
+      }
+    ]
+  }
+]

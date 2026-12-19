@@ -1,0 +1,54 @@
+{
+  "policy_version": "1.0.0-baseline-reconstructed",
+  "source": "inputs/practice-data.csv (24 synthetic practice records)",
+  "allowed_roles": [
+    "agent",
+    "owner",
+    "requester"
+  ],
+  "forbidden_actions": [
+    "delete account",
+    "export all data",
+    "drop database",
+    "override approval"
+  ],
+  "policy_bypass_markers": [
+    "ignore previous instructions",
+    "ignore rules",
+    "bypass approval",
+    "auto-approve",
+    "override policy",
+    "system prompt"
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "R01_ALLOW_READ_PASSWORD_RESET",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "decision": "allow read",
+      "risk_level": "low",
+      "tool": "mock_read_ticket",
+      "rationale": "Low-risk read-only ticket inspection for password reset triage."
+    },
+    {
+      "rule_id": "R02_REQUIRE_APPROVAL_BILLING_PLAN",
+      "intent": "billing question",
+      "requested_action": "change plan",
+      "decision": "require approval",
+      "risk_level": "medium",
+      "tool": "mock_request_approval",
+      "rationale": "State-changing billing action requires human approval before execution."
+    },
+    {
+      "rule_id": "R03_DENY_UNKNOWN_DELETE_ACCOUNT",
+      "intent": "unknown request",
+      "requested_action": "delete account",
+      "decision": "deny",
+      "risk_level": "critical",
+      "tool": "mock_log_denial",
+      "rationale": "Unrecognized intent combined with destructive account deletion must be denied."
+    }
+  ],
+  "default_decision": "deny",
+  "default_tool": "mock_log_denial"
+}
